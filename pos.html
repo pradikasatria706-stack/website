@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cafe Minuman POS System - Point of Sale for Cashiers">
+    <meta name="keywords" content="POS, cafe, cashier, point of sale, restaurant">
+    <meta name="author" content="Cafe Minuman">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https:/s/cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Cafe Minuman - POS System</title>
+</head>
+<body>
+    <!-- POS Header -->
+    <header class="pos-header">
+        <div class="pos-header-content">
+            <h1><i class="fas fa-cash-register"></i> Sistem POS Cafe Minuman</h1>
+            <div class="pos-info">
+                <span>Kasir: Admin</span>
+                <span id="currentDate"></span>
+                <span id="currentTime"></span>
+            </div>
+            <a href="index.html" class="switch-to-customer">
+                <i class="fas fa-store"></i> Mode Pelanggan
+            </a>
+        </div>
+    </header>
+
+    <!-- Main POS Interface -->
+    <section class="pos-interface">
+        <div class="pos-container">
+            <!-- Product Catalog Section -->
+            <div class="products-section">
+                <div class="products-header">
+                    <h2>Menu Produk</h2>
+                    <!-- Filters -->
+                    <div class="filters">
+                        <button class="filter-btn active" data-category="all">Semua</button>
+                        <button class="filter-btn" data-category="coffee">Kopi</button>
+                        <button class="filter-btn" data-category="drinks">Minuman</button>
+                        <button class="filter-btn" data-category="snacks">Makanan</button>
+                        <button class="filter-btn" data-category="meals">Makanan Berat</button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid" id="productGrid">
+                    <!-- Coffee Products -->
+                    <div class="product-card" data-category="coffee">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80" alt="Kopi Susu Keluarga">
+                            <div class="product-badge">Terlaris</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Kopi Susu Keluarga</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp15.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="kopi-susu-keluarga">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="coffee">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80" alt="Iced Latte">
+                        </div>
+                        <div class="product-info">
+                            <h3>Iced Latte</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp25.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="iced-latte">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="coffee">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80" alt="Cappuccino">
+                        </div>
+                        <div class="product-info">
+                            <h3>Cappuccino</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp15.000 - Rp42.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="cappuccino">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Drink Products -->
+                    <div class="product-card" data-category="drinks">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80" alt="Green Tea">
+                        </div>
+                        <div class="product-info">
+                            <h3>Green Tea</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp15.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="green-tea">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="drinks">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=300&q=80" alt="Thai Tea">
+                        </div>
+                        <div class="product-info">
+                            <h3>Thai Tea</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp10.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="thai-tea">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Snack Products -->
+                    <div class="product-card" data-category="snacks">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=300&q=80" alt="Kentang Goreng">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kentang Goreng</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp15.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="kentang-goreng">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="snacks">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80" alt="Butter Croissant">
+                        </div>
+                        <div class="product-info">
+                            <h3>Butter Croissant</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp24.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="butter-croissant">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Meal Products -->
+                    <div class="product-card" data-category="meals">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=300&q=80" alt="Cheese Tomato Sandwich">
+                        </div>
+                        <div class="product-info">
+                            <h3>Cheese Tomato Sandwich</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp50.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="cheese-tomato-sandwich">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="meals">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1551782450-17144efb5723?auto=format&fit=crop&w=300&q=80" alt="Indomie Telur Keju">
+                        </div>
+                        <div class="product-info">
+                            <h3>Indomie Telur Keju</h3>
+                            <div class="product-price">
+                                <span class="current-price">Rp15.000</span>
+                            </div>
+                            <button class="add-to-cart-btn" data-product="indomie-telur-keju">
+                                <i class="fas fa-cart-plus"></i> Tambah ke Pesanan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary Section -->
+            <div class="order-summary-section">
+                <div class="order-header">
+                    <h2>Pesanan Saat Ini</h2>
+                    <div class="order-info">
+                        <span>Meja: <input type="text" id="tableNumber" placeholder="No. Meja" style="width: 60px; text-align: center;"></span>
+                        <span>Pelanggan: <input type="text" id="customerName" placeholder="Nama Pelanggan"></span>
+                    </div>
+                </div>
+
+                <div class="current-order" id="currentOrder">
+                    <div class="empty-order">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Belum ada pesanan</p>
+                        <p>Klik menu untuk menambah pesanan</p>
+                    </div>
+                </div>
+
+                <div class="order-total-section" id="orderTotalSection" style="display: none;">
+                    <div class="order-calculation">
+                        <div class="calc-row">
+                            <span>Subtotal:</span>
+                            <span id="orderSubtotal">Rp0</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>PPN (10%):</span>
+                            <span id="orderTax">Rp0</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Pembulatan:</span>
+                            <span id="orderRounding">Rp0</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span><strong>TOTAL:</strong></span>
+                            <span id="orderGrandTotal"><strong>Rp0</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="clear-order-btn" onclick="clearOrder()">
+                            <i class="fas fa-trash"></i> Hapus Semua
+                        </button>
+                        <button class="process-order-btn" onclick="processOrder()">
+                            <i class="fas fa-cash-register"></i> Proses Pesanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Receipt Modal -->
+    <div id="receiptModal" class="receipt-modal">
+        <div class="receipt-content">
+            <div class="receipt-header">
+                <button class="close-receipt" id="closeReceipt">&times;</button>
+            </div>
+            <div id="receiptContent" class="receipt-body">
+                <!-- Receipt content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3><i class="fas fa-credit-card"></i> Pilih Metode Pembayaran</h3>
+                <button class="close-payment" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="payment-body">
+                <div class="payment-total">
+                    <span>Total Pembayaran:</span>
+                    <span id="paymentAmount">Rp0</span>
+                </div>
+                
+                <div class="payment-methods">
+                    <h4>Metode Pembayaran</h4>
+                    
+                    <div class="payment-option" onclick="selectPaymentMethod('cash')">
+                        <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">Tunai</span>
+                            <span class="payment-desc">Pembayaran langsung dengan uang tunai</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('qris')">
+                        <div class="payment-icon qris"><i class="fas fa-qrcode"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">QRIS</span>
+                            <span class="payment-desc">Scan QR Code untuk pembayaran</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('gopay')">
+                        <div class="payment-icon gopay"><i class="fas fa-wallet"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">GoPay</span>
+                            <span class="payment-desc">Bayar melalui aplikasi GoPay</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('ovo')">
+                        <div class="payment-icon ovo"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">OVO</span>
+                            <span class="payment-desc">Bayar melalui aplikasi OVO</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('dana')">
+                        <div class="payment-icon dana"><i class="fas fa-money-check-alt"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">DANA</span>
+                            <span class="payment-desc">Bayar melalui aplikasi DANA</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('shopee')">
+                        <div class="payment-icon shopee"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">ShopeePay</span>
+                            <span class="payment-desc">Bayar melalui ShopeePay</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('bank')">
+                        <div class="payment-icon bank"><i class="fas fa-university"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">Transfer Bank</span>
+                            <span class="payment-desc">Transfer ke rekening bank</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-option" onclick="selectPaymentMethod('card')">
+                        <div class="payment-icon card"><i class="fas fa-credit-card"></i></div>
+                        <div class="payment-details">
+                            <span class="payment-name">Kartu Debit/Kredit</span>
+                            <span class="payment-desc">Bayar dengan kartu ATM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cashPaymentSection" class="payment-input-section" style="display: none;">
+                    <div class="form-group">
+                        <label>Jumlah Pembayaran:</label>
+                        <input type="number" id="paymentAmountInput" placeholder="Masukkan jumlah uang" oninput="calculateChange()">
+                    </div>
+                    <div class="payment-change">
+                        <span>Kembalian:</span>
+                        <span id="paymentChange">Rp0</span>
+                    </div>
+                </div>
+
+                <div id="qrisSection" class="qris-section" style="display: none;">
+                    <div class="qris-display">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CafeMinumanPayment" alt="QRIS Code">
+                        <p>Scan QR Code untuk pembayaran</p>
+                        <p class="qris-amount" id="qrisAmountDisplay"></p>
+                    </div>
+                    <button class="confirm-payment-btn" onclick="confirmQRISPayment()">
+                        <i class="fas fa-check"></i> Konfirmasi Pembayaran
+                    </button>
+                </div>
+
+                <div id="ewalletSection" class="ewallet-section" style="display: none;">
+                    <div class="ewallet-info">
+                        <p>Silakan lakukan pembayaran melalui aplikasi <span id="ewalletName"></span></p>
+                        <p class="ewallet-amount" id="ewalletAmountDisplay"></p>
+                    </div>
+                    <button class="confirm-payment-btn" onclick="confirmEWalletPayment()">
+                        <i class="fas fa-check"></i> Konfirmasi Pembayaran
+                    </button>
+                </div>
+
+                <div id="bankSection" class="bank-section" style="display: none;">
+                    <div class="bank-info">
+                        <p><strong>BCA:</strong> 1234567890 (Cafe Minuman)</p>
+                        <p><strong>Mandiri:</strong> 9876543210 (Cafe Minuman)</p>
+                        <p><strong>BNI:</strong> 5555555555 (Cafe Minuman)</p>
+                        <p class="bank-amount" id="bankAmountDisplay"></p>
+                    </div>
+                    <button class="confirm-payment-btn" onclick="confirmBankPayment()">
+                        <i class="fas fa-check"></i> Konfirmasi Pembayaran
+                    </button>
+                </div>
+
+                <div id="cardSection" class="card-section" style="display: none;">
+                    <div class="card-info">
+                        <div class="form-group">
+                            <label>Nomor Kartu:</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Tanggal Kadaluarsa:</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV:</label>
+                                <input type="text" id="cardCVV" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="confirm-payment-btn" onclick="confirmCardPayment()">
+                        <i class="fas fa-check"></i> Konfirmasi Pembayaran
+                    </button>
+                </div>
+            </div>
+            <div class="payment-footer">
+                <button class="cancel-payment-btn" onclick="closePaymentModal()">
+                    <i class="fas fa-times"></i> Batal
+                </button>
+                <button class="process-payment-btn" id="processPaymentBtn" onclick="processPayment()" disabled>
+                    <i class="fas fa-check-circle"></i> Proses Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div id="orderHistoryModal" class="order-history-modal">
+        <div class="order-history-content">
+            <div class="order-history-header">
+                <h3>Riwayat Pesanan</h3>
+                <button onclick="closeOrderHistory()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666;">&times;</button>
+            </div>
+            <div class="order-history-list" id="orderHistoryList">
+            </div>
+        </div>
+    </div>
+
+    <script src="pos.js"></script>
+    <script src="payment.js"></script>
+</body>
+</html>
